@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=393, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Bikini Bottom Express POS</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Main App Container for Safari / iPhone 15 Pro Dimensions -->
+  <div id="app-container" class="app-container">
+    <div id="app-root">
+      
+      <!-- SCREEN 1: LOGIN -->
+      <div class="app-screen active" id="screen-login">
+        <div class="login-content">
+          <div class="mascot-floating">🦀</div>
+          <h2>Welcome back, SpongeBob!</h2>
+          <div class="avatar-wrap">
+            <img class="avatar" src="https://ui-avatars.com/api/?name=Sponge+Bob&background=FF7A1F&color=FFF9EB&size=120&bold=true" alt="Avatar">
+          </div>
+          <div class="pin-label">Enter 4-Digit PIN</div>
+          <div class="pin-display" id="login-pin-display">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+          <div class="keypad" id="login-keypad">
+            <button class="key">1</button><button class="key">2</button><button class="key">3</button>
+            <button class="key">4</button><button class="key">5</button><button class="key">6</button>
+            <button class="key">7</button><button class="key">8</button><button class="key">9</button>
+            <button class="key invisible"></button><button class="key">0</button><button class="key del">⌫</button>
+          </div>
+          <button class="primary-btn" id="btn-clock-in">Clock In</button>
+        </div>
+      </div>
+
+      <!-- SCREEN 2: HOME -->
+      <div class="app-screen" id="screen-home">
+        <!-- Top Upsellers Teaser -->
+        <div class="top-upsellers-bar">
+          <div class="teaser-title-col">
+            <span class="teaser-title">Top Upsellers Today</span>
+          </div>
+          <div class="teaser-avatars-scroll">
+            <div class="teaser-av highlight"><span class="av-emoji">🧽</span> <span class="av-name">SpongeBob</span> <span class="av-score" id="home-sb-upsells">0</span></div>
+            <div class="teaser-av"><span class="av-emoji">🐙</span> <span class="av-name">Squidward</span> <span class="av-score" id="home-sw-upsells">8</span></div>
+            <div class="teaser-av"><span class="av-emoji">🦀</span> <span class="av-name">Mr. Krabs</span> <span class="av-score" id="home-mk-upsells">5</span></div>
+          </div>
+        </div>
+
+        <div class="home-header">
+          <div class="logo-small">🦀 Bikini Bottom Express</div>
+          <h2>Good morning,<br>SpongeBob!</h2>
+          
+          <!-- Daily Upsell Goal Tracker -->
+          <div class="goal-tracker" id="home-goal-tracker">
+            <div class="goal-header"><span>My Daily Upsell Goal</span><span id="home-goal-text">0/18</span></div>
+            <div class="goal-bar"><div class="goal-fill" id="home-goal-fill" style="width: 0%"></div></div>
+            <div class="goal-mascot" id="home-goal-mascot">Goal crushed! You're officially a Krabby Upsell Champion 🏆</div>
+          </div>
+
+        </div>
+        <div class="home-grid">
+          <div class="home-card orange nav-trigger" data-target="screen-pos">
+            <div class="icon">🍔</div>
+            <h3>POS Work</h3>
+            <p>Take Orders Now</p>
+          </div>
+          <div class="home-card teal nav-trigger" data-target="screen-progress">
+            <div class="icon">📈</div>
+            <h3>My Progress</h3>
+            <p>Shift Performance</p>
+          </div>
+          <div class="home-card yellow nav-trigger" data-target="screen-knowledge">
+            <div class="icon">📖</div>
+            <h3>Food Knowledge</h3>
+            <p>Master the Menu</p>
+          </div>
+          <div class="home-card coral nav-trigger" data-target="screen-mastery">
+            <div class="icon">✨</div>
+            <h3>Upsell Mastery</h3>
+            <p>Learn Smart Upselling</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 3: POS WORK -->
+      <div class="app-screen" id="screen-pos">
+        <div class="pos-top">
+          <!-- Top Upsellers Teaser -->
+          <div class="top-upsellers-bar pos-variant">
+            <div class="teaser-title-col">
+              <span class="teaser-title">Top Upsellers Today</span>
+              <span class="teaser-subtitle highlight-banner" id="pos-sb-subtitle">You are #1 today! 🎉</span>
+            </div>
+            <div class="teaser-avatars-scroll">
+              <div class="teaser-av highlight" id="pos-av-sb"><span class="av-emoji">🧽</span> <span class="av-name">SpongeBob</span> <span class="av-score" id="pos-sb-upsells">0</span></div>
+              <div class="teaser-av"><span class="av-emoji">🐙</span> <span class="av-name">Squidward</span> <span class="av-score" id="pos-sw-upsells">8</span></div>
+              <div class="teaser-av"><span class="av-emoji">🦀</span> <span class="av-name">Mr. Krabs</span> <span class="av-score" id="pos-mk-upsells">5</span></div>
+            </div>
+          </div>
+
+          <div class="pos-header">
+            <h2>Today's Menu</h2>
+            <div class="header-metrics">
+              <div class="upsell-ring-container">
+                <svg viewBox="0 0 36 36" class="mini-ring">
+                  <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path class="ring-fill" id="pos-mini-ring" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <div class="ring-val" id="pos-mini-ring-val">0%</div>
+              </div>
+              <div class="streak-badge">Upsell Streak 🔥 <span id="pos-streak-badge">0/5</span></div>
+            </div>
+          </div>
+          
+          <div class="pos-tabs">
+            <button class="pos-tab active" data-cat="smash-burgers">Smash Burgers</button>
+            <button class="pos-tab" data-cat="breakfast">All-Day Breakfast</button>
+          </div>
+          
+          <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="menu-search" placeholder="Search menu or items...">
+          </div>
+        </div>
+        
+        <div class="pos-scroll-area" id="pos-scroll-area">
+          <div class="popular-section">
+            <h3><span class="fire-icon">🔥</span> Popular This Shift</h3>
+            <div class="popular-row" id="popular-container">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+          <div class="menu-grid" id="menu-grid">
+            <!-- Injected via JS -->
+          </div>
+          
+          <!-- Integrated Current Order Section (No bottom sheet anymore) -->
+          <div class="cart-section" id="cart-section">
+            <div class="cart-header">
+              Current Order (<span id="cart-count">0</span>)
+              <button class="repeat-upsell-btn hidden" id="repeat-upsell-btn">↻ Repeat Upsell</button>
+            </div>
+            
+            <div class="cart-items" id="cart-items">
+              <div class="empty-cart-msg">Your order is empty. Select items from the menu to start.</div>
+            </div>
+            
+            <div class="smart-upsell-container hidden" id="smart-upsell-container">
+              <div class="smart-upsell-title">🔥 Smart Upsell Suggestions</div>
+              <div class="smart-upsell-cards" id="smart-upsell-cards">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+            
+            <div class="note-container">
+              <input type="text" class="add-note-input" placeholder="Add Note (e.g., No pickles)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Action Buttons -->
+        <button class="fab-coach" id="fab-coach">👋<br><span>Coach</span></button>
+        <button class="fab-quick-sides" id="fab-quick-sides">🍟 Quick Sides</button>
+
+        <!-- Always-Visible Sticky Footer for Review & Confirm -->
+        <div class="pos-sticky-footer" id="pos-sticky-footer">
+          <div class="upsell-crab-toast hidden" id="upsell-crab-toast">🦀 Great upsell!</div>
+          <div class="totals-row"><span class="label">Subtotal</span><span class="val" id="cart-subtotal">$0.00</span></div>
+          <div class="totals-row"><span class="label">Tax (8%)</span><span class="val" id="cart-tax">$0.00</span></div>
+          <div class="totals-row grand"><span class="label">Total</span><span class="val" id="cart-total">$0.00</span></div>
+          <button class="primary-btn review-btn disabled" id="btn-review">Add items to order</button>
+        </div>
+      </div>
+
+      <!-- SCREEN 4: PROGRESS -->
+      <div class="app-screen" id="screen-progress">
+        <div class="progress-header">
+          <h2>Shift Performance</h2>
+          <p>Today's Overview</p>
+        </div>
+        <div class="progress-scroll">
+          
+          <!-- Daily Upsell Goal Tracker -->
+          <div class="goal-tracker progress-variant" id="prog-goal-tracker">
+            <div class="goal-header"><span>My Daily Upsell Goal</span><span id="prog-goal-text">0/18</span></div>
+            <div class="goal-bar"><div class="goal-fill" id="prog-goal-fill" style="width: 0%"></div></div>
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric-card">
+              <div class="val" id="dash-rev">$0</div>
+              <div class="label">Revenue</div>
+            </div>
+            <div class="metric-card">
+              <div class="val" id="dash-orders">0</div>
+              <div class="label">Orders</div>
+            </div>
+            <div class="metric-card">
+              <div class="val" id="dash-lift">+$0.00</div>
+              <div class="label">Avg Lift</div>
+            </div>
+          </div>
+          
+          <!-- Upsell Hall of Fame -->
+          <div class="hall-of-fame">
+            <h3>Upsell Hall of Fame</h3>
+            <div class="badges-row">
+              <div class="fame-badge" id="badge-bronze"><div class="medal">🥉</div><span>5 Upsells</span></div>
+              <div class="fame-badge" id="badge-silver"><div class="medal">🥈</div><span>15 Upsells</span></div>
+              <div class="fame-badge" id="badge-gold"><div class="medal">🥇</div><span>30+ Upsells</span></div>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <h3>Revenue Growth (Shift)</h3>
+            <div class="chart-wrapper">
+              <svg viewBox="0 0 300 100" class="line-chart" id="dash-line-svg">
+                <path d="M 10 90 L 290 90" stroke="rgba(28,42,68,0.1)" stroke-width="2"/>
+                <path class="animated-line" id="chart-line" d="M 10 90" fill="none" stroke="#FF7A1F" stroke-width="4" stroke-linecap="round"/>
+                <!-- Circles injected dynamically -->
+                <g id="chart-points"></g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="charts-split">
+            <div class="chart-box half">
+              <h3>Order Volume</h3>
+              <svg viewBox="0 0 100 100" class="bar-chart">
+                <rect x="10" y="80" width="15" height="20" fill="#FFC98A" class="bar"/>
+                <rect x="35" y="60" width="15" height="40" fill="#FFC98A" class="bar"/>
+                <rect x="60" y="50" width="15" height="50" fill="#FFC98A" class="bar"/>
+                <rect x="85" y="90" width="15" height="10" fill="#00C4B4" class="bar active" id="dash-bar-active"/>
+              </svg>
+            </div>
+            <div class="chart-box half">
+              <h3>Upsell Conv.</h3>
+              <div class="ring-container">
+                <svg viewBox="0 0 100 100" class="progress-ring">
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(28,42,68,0.05)" stroke-width="8"/>
+                  <circle class="ring-fill" id="dash-ring" cx="50" cy="50" r="40" fill="none" stroke="#FF7A1F" stroke-width="8" stroke-dasharray="251" stroke-dashoffset="251" stroke-linecap="round" transform="rotate(-90 50 50)"/>
+                </svg>
+                <div class="ring-text" id="dash-ring-text">0%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Upsell History -->
+          <div class="recent-upsells">
+            <h3>My Recent Upsells</h3>
+            <div class="recent-list" id="recent-upsells-list">
+              <div class="empty-state">Complete your first upsell to see history here.</div>
+            </div>
+          </div>
+
+          <div style="height: 100px;"></div>
+        </div>
+      </div>
+
+      <!-- SCREEN 5 & 6 (Hidden) -->
+      <div class="app-screen placeholder-screen" id="screen-knowledge">
+        <div class="icon-large">📖</div><h2>Food Knowledge</h2>
+      </div>
+      <div class="app-screen placeholder-screen" id="screen-mastery">
+        <div class="icon-large">✨</div><h2>Upsell Mastery</h2>
+      </div>
+
+      <!-- BOTTOM NAVIGATION -->
+      <nav class="bottom-nav" id="bottom-nav" style="display: none;">
+        <div class="nav-item nav-trigger" data-target="screen-home">
+          <!-- House SVG -->
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>Home</span>
+        </div>
+        <div class="nav-item nav-trigger" data-target="screen-pos">
+          <!-- Burger/Menu SVG -->
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          <span>POS</span>
+        </div>
+        <div class="nav-item nav-trigger" data-target="screen-progress">
+          <!-- Chart SVG -->
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <span>Progress</span>
+        </div>
+        <div class="nav-item nav-trigger" data-target="screen-knowledge">
+          <!-- Book SVG -->
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <span>Menu</span>
+        </div>
+      </nav>
+
+      <!-- OVERLAYS & MODALS -->
+      
+      <!-- Quick Sides -->
+      <div class="quick-sides-panel" id="quick-sides-panel">
+        <div class="qs-header">
+          <h4>⚡ Quick Add Sides</h4>
+          <button id="close-qs-btn">×</button>
+        </div>
+        <div class="qs-scroll" id="qs-scroll"></div>
+      </div>
+
+      <!-- Coach Overlay -->
+      <div class="coach-overlay" id="coach-overlay">
+        <div class="coach-bubble">
+          <p id="coach-text">84% of customers who order the Jellyfish Burger also love the Sea-Shake!</p>
+        </div>
+      </div>
+
+      <!-- Modifier Modal -->
+      <div class="modal-overlay" id="modifier-modal">
+        <div class="modal-sheet">
+          <div class="mod-header">
+            <img id="mod-img" src="" alt="">
+            <div class="mod-info">
+              <h3 id="mod-name">Item Name</h3>
+              <p id="mod-price">$0.00</p>
+            </div>
+            <button class="close-btn" id="close-modifier">×</button>
+          </div>
+          <div class="mod-content">
+            <h4>Customize</h4>
+            <div class="chip-grid" id="mod-chips"></div>
+          </div>
+          <div class="mod-footer">
+            <div class="qty-selector">
+              <button id="mod-qty-minus">-</button>
+              <span id="mod-qty-val">1</span>
+              <button id="mod-qty-plus">+</button>
+            </div>
+            <button class="primary-btn" id="mod-add-btn">Add to Order</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Upsell Modal -->
+      <div class="modal-overlay dark-overlay" id="upsell-modal">
+        <div class="upsell-card">
+          <div class="upsell-badge"><span class="crab-icon">🦀</span> AI Recommended based on top sellers</div>
+          <div class="upsell-layout">
+            <div class="upsell-main">
+              <img id="upsell-img" src="" alt="Upsell">
+              <h3 id="upsell-title">Add Item?</h3>
+              <p id="upsell-desc">Description</p>
+            </div>
+            <div class="upsell-combo" id="upsell-combo-box">
+              <div class="combo-plus">+</div>
+              <div class="combo-details">
+                <h4 id="upsell-combo-title">Combo Suggestion</h4>
+                <p id="upsell-combo-desc">Main + Side - Save $1.00!</p>
+              </div>
+            </div>
+          </div>
+          <div class="upsell-actions">
+            <button class="primary-btn" id="btn-upsell-add">Add to Order (<span id="upsell-price"></span>)</button>
+            <button class="primary-btn teal" id="btn-upsell-both">Add Both (<span id="upsell-both-price"></span>)</button>
+            <button class="secondary-btn" id="btn-upsell-skip">No Thanks</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Modal -->
+      <div class="modal-overlay" id="payment-modal">
+        <div class="modal-sheet">
+          <div class="payment-header">
+            <h3>Ready to Send?</h3>
+            <p>Total: <span id="payment-total-display" class="bold-total">$0.00</span></p>
+            <button class="close-btn" id="close-payment">×</button>
+          </div>
+          <div class="payment-grid">
+            <button class="pay-btn" data-method="Cash"><div class="pay-icon">💵</div>Cash</button>
+            <button class="pay-btn" data-method="Card"><div class="pay-icon">💳</div>Card</button>
+            <button class="pay-btn" data-method="Mobile"><div class="pay-icon">📱</div>Mobile Pay</button>
+            <button class="pay-btn" data-method="Split"><div class="pay-icon">➗</div>Split</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success Overlay -->
+      <div class="success-overlay" id="success-overlay">
+        <div class="bell-icon" id="success-bell">🔔</div>
+        <div class="check-circle">✓</div>
+        <h3 id="success-title">Order Sent!</h3>
+        <p id="success-order-num">#BBE-4782</p>
+        <div id="success-upsell-msg" class="success-upsell-msg hidden">Upsell Master Move! +$X revenue ✨</div>
+      </div>
+
+      <!-- Milestones & Confetti -->
+      <div class="modal-overlay full-screen-overlay" id="congrats-modal">
+        <div class="congrats-content">
+          <div class="giant-crab">🦀</div>
+          <h2 id="congrats-title">🎉 5 Upsells Today!</h2>
+          <p>You're a Star Performer!</p>
+          <button class="primary-btn" id="btn-congrats-close">Keep Crushing It</button>
+        </div>
+        <div class="congrats-confetti" id="congrats-confetti"></div>
+      </div>
+      
+      <!-- Toast Container -->
+      <div class="toast-container" id="toast-container"></div>
+
+      <!-- Post-Order Motivational Toast -->
+      <div class="motivational-toast" id="motivational-toast">
+        <div class="toast-main" id="mtoast-main">+1 Upsell Added! Great job, SpongeBob 💪</div>
+        <div class="toast-sub" id="mtoast-sub">You added $2.49 in extra revenue this order</div>
+        <div class="toast-mascot" id="mtoast-mascot">🦀 "Keep it up and we'll make record profits today!"</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
